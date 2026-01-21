@@ -1,0 +1,5 @@
+*.md
+.cache
+build
+docs
+examples
