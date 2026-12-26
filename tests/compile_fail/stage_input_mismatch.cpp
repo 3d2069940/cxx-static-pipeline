@@ -1,17 +1,12 @@
-// expect: stage cannot be invoked with
+// expect: broken_at<1,.*length
 #include <string>
 
 #include <cxxspl/cxxspl.hpp>
 
-struct Session {};
-
 int main()
 {
-  auto pipe = cxxspl::pipe(
-    cxxspl::stage<"a">([](auto &) { return 1; }),
-    cxxspl::stage<"b">([](const std::string &, auto &) {})
-  );
-
-  Session session;
-  pipe.run(session);
+  cxxspl::pipe(
+    [](int x) { return x; },
+    cxxspl::stage<"length">([](const std::string & s) { return s.size(); })
+  ).run(1);
 }

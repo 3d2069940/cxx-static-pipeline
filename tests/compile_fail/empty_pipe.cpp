@@ -1,8 +1,7 @@
-// expect: pipe must contain at least one stage
+// expect: evaluated to .*false
 #include <cxxspl/cxxspl.hpp>
 
 int main()
 {
-  auto pipe = cxxspl::pipe();
-  (void)pipe;
+  cxxspl::pipe().run(1);
 }

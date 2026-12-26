@@ -1,15 +1,10 @@
-// expect: no earlier stage with this name is marked keep
+// expect: no stage keeps a value with this name
 #include <cxxspl/cxxspl.hpp>
-
-struct Session {};
 
 int main()
 {
-  auto pipe = cxxspl::pipe(
-    cxxspl::stage<"a">([](auto &) { return 1; }) | cxxspl::keep,
-    cxxspl::stage<"b">([](int, auto & ctx) { return cxxspl::kept<"missing">(ctx); })
-  );
-
-  Session session;
-  pipe.run(session);
+  cxxspl::pipe(
+    [](int x) { return x; } | cxxspl::keep_as<"value">,
+    [](int x, auto & ctx) { return x + cxxspl::kept<"valeu">(ctx); }
+  ).run(1);
 }
