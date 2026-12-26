@@ -1,6 +1,7 @@
 // Plain functions and lambdas chained into one pipe
-#include <iostream>
 #include <format>
+#include <print>
+#include <string>
 
 #include <cxxspl/cxxspl.hpp>
 

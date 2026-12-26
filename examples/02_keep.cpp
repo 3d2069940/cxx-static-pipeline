@@ -1,7 +1,7 @@
 // A later stage reads the result of an earlier one
 #include <cstddef>
 #include <format>
-#include <iostream>
+#include <print>
 #include <sstream>
 #include <string>
 #include <vector>
